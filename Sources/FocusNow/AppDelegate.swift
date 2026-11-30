@@ -86,11 +86,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             sessions: sessions, goal: { settings.goal(on: $0) }, clock: clock, calendar: calendar)
         self.statsModel = statsModel
         let mainState = self.mainState
-        let engine = self.engine!
+        // Named apart from the `engine` property: a local of the same name would
+        // shadow it for the whole function, including the closures above.
+        let timerEngine = self.engine!
         windows = WindowCoordinator(
             makeMain: { [weak self] in
                 AnyView(MainWindowView(
-                    state: mainState, engine: engine, settings: settings, statsModel: statsModel,
+                    state: mainState, engine: timerEngine, settings: settings, statsModel: statsModel,
                     calendarModel: calendarModel, calendarPrefs: calendarPrefs, appearance: appearancePrefs,
                     onAction: { control in self?.windowTimerWasUsed(control) }))
             },
